@@ -170,7 +170,7 @@
           },
           "pl": {
             "title": "Reflex",
-            "summary": "Szybka gra refleksowa służąca do walidacji timingu i lokalnego multiplayera PartyBeam.",
+            "summary": "Szybka gra refleksowa sĹ‚uĹĽÄ…ca do walidacji timingu i lokalnego multiplayera PartyBeam.",
             "artworkUrl": "https://raw.githubusercontent.com/PawelWielga/PartyBeam.GameCatalog/main/artwork/v1/partybeam.reflex/cover.png"
           }
         }
@@ -191,6 +191,57 @@
             },
             "manifestSha256": "bd6cc7ca658859d36ec54c439b6e8b81fb42d51678d61eca425cdbaa1a944d76",
             "packageSha256": "0ab481f4817a53747a759aae65dc1b4e8618ee61f1461615b4195d65d0588dc8"
+          },
+          "compatibility": {
+            "gameContractApi": {
+              "minInclusive": "1.0.0",
+              "maxExclusive": "2.0.0"
+            },
+            "surfaces": [
+              "tv",
+              "android",
+              "browser"
+            ],
+            "runtimeLocales": [
+              "en",
+              "pl"
+            ],
+            "catalogLocales": [
+              "en",
+              "pl"
+            ],
+            "playerCount": {
+              "min": 2,
+              "max": 8
+            },
+            "controllerTopologies": [
+              "one-phone-per-player"
+            ],
+            "capabilities": {
+              "required": [],
+              "optional": [
+                "haptics"
+              ],
+              "internetAccess": "none"
+            },
+            "standbyResumeSupported": true
+          }
+        },
+        {
+          "version": "0.1.0-alpha.2",
+          "channel": "test",
+          "publicationState": "published",
+          "publishedAt": "2026-12-08T10:02:37Z",
+          "package": {
+            "assetUrl": "https://github.com/PawelWielga/PartyBeam.GameCatalog/releases/download/game-partybeam.reflex-v0.1.0-alpha.2/partybeam.reflex-0.1.0-alpha.2.partybeam",
+            "fileName": "partybeam.reflex-0.1.0-alpha.2.partybeam",
+            "sizeBytes": 2341344,
+            "integrity": {
+              "algorithm": "SHA-256",
+              "digest": "a46fabf0eb5ca343e22ac7f2d948000c627b06016f5e99d63546718388b08789"
+            },
+            "manifestSha256": "6753049bc8be46c791f4ddf7248ba320c4aa39c08cda5e729bda3b578f09b611",
+            "packageSha256": "1366f5af0fed62bd926df45f3cbf9006950384222d5c58d0dfd01a7775f8f6be"
           },
           "compatibility": {
             "gameContractApi": {
