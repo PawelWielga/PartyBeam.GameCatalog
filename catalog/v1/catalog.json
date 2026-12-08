@@ -72,6 +72,54 @@
             },
             "standbyResumeSupported": false
           }
+        },
+        {
+          "version": "0.1.0-preview.2",
+          "channel": "test",
+          "publicationState": "published",
+          "publishedAt": "2026-12-08T10:08:21Z",
+          "package": {
+            "assetUrl": "https://github.com/PawelWielga/PartyBeam.GameCatalog/releases/download/game-partybeam.grimcellar-v0.1.0-preview.2/partybeam.grimcellar-0.1.0-preview.2.partybeam",
+            "fileName": "partybeam.grimcellar-0.1.0-preview.2.partybeam",
+            "sizeBytes": 3442299,
+            "integrity": {
+              "algorithm": "SHA-256",
+              "digest": "523fe86c336d007fb92333704f191a2fc3d989fd6977b6dd605e4d467f8f5d53"
+            },
+            "manifestSha256": "c75f8f129fe0ad4d0a69f6cc4036e1b18a32feb33d0b27ca7556b89b7a58f379",
+            "packageSha256": "717bad65340c7b3401c0354f6fbf7c8e1c02070dabd5f1f7b3127a97167f6d2a"
+          },
+          "compatibility": {
+            "gameContractApi": {
+              "minInclusive": "1.0.0",
+              "maxExclusive": "2.0.0"
+            },
+            "surfaces": [
+              "tv",
+              "android"
+            ],
+            "runtimeLocales": [
+              "en",
+              "pl"
+            ],
+            "catalogLocales": [
+              "en",
+              "pl"
+            ],
+            "playerCount": {
+              "min": 1,
+              "max": 4
+            },
+            "controllerTopologies": [
+              "one-phone-per-player"
+            ],
+            "capabilities": {
+              "required": [],
+              "optional": [],
+              "internetAccess": "none"
+            },
+            "standbyResumeSupported": false
+          }
         }
       ]
     },
