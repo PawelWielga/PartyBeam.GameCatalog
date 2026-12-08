@@ -13,8 +13,9 @@
     },
     {
       "gameId": "partybeam.reflex",
-      "latestVersion": "0.1.0-alpha.0",
+      "latestVersion": "0.1.0-alpha.2",
       "versions": [
+        "0.1.0-alpha.2",
         "0.1.0-alpha.0"
       ]
     }
