@@ -13,9 +13,17 @@
       ]
     },
     {
-      "gameId": "partybeam.reflex",
-      "latestVersion": "0.1.0-alpha.2",
+      "gameId": "partybeam.racinglab",
+      "latestVersion": "0.1.0-preview.3",
       "versions": [
+        "0.1.0-preview.3"
+      ]
+    },
+    {
+      "gameId": "partybeam.reflex",
+      "latestVersion": "0.1.0-alpha.3",
+      "versions": [
+        "0.1.0-alpha.3",
         "0.1.0-alpha.2",
         "0.1.0-alpha.0"
       ]
