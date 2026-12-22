@@ -202,6 +202,81 @@
       ]
     },
     {
+      "gameId": "partybeam.racinglab",
+      "publisher": {
+        "id": "partybeam",
+        "displayName": "PartyBeam",
+        "kind": "first-party"
+      },
+      "catalogMetadata": {
+        "defaultLocale": "en",
+        "locales": {
+          "en": {
+            "title": "Racing Lab",
+            "summary": "Race with tilt steering and measure PartyBeam responsiveness.",
+            "artworkUrl": "https://raw.githubusercontent.com/PawelWielga/PartyBeam.GameCatalog/main/artwork/v1/partybeam.racinglab/cover.png"
+          },
+          "pl": {
+            "title": "Racing Lab",
+            "summary": "Ścigaj się sterując przechyleniem telefonu i mierz responsywność PartyBeam.",
+            "artworkUrl": "https://raw.githubusercontent.com/PawelWielga/PartyBeam.GameCatalog/main/artwork/v1/partybeam.racinglab/cover.png"
+          }
+        }
+      },
+      "releases": [
+        {
+          "version": "0.1.0-preview.3",
+          "channel": "test",
+          "publicationState": "published",
+          "publishedAt": "2026-12-22T12:52:57Z",
+          "package": {
+            "assetUrl": "https://github.com/PawelWielga/PartyBeam.GameCatalog/releases/download/game-partybeam.racinglab-v0.1.0-preview.3/partybeam.racinglab-0.1.0-preview.3.partybeam",
+            "fileName": "partybeam.racinglab-0.1.0-preview.3.partybeam",
+            "sizeBytes": 4310074,
+            "integrity": {
+              "algorithm": "SHA-256",
+              "digest": "8fbcb12f2b54161ff196071a97228f75ae1f9bf0009b6b0515c6866752625198"
+            },
+            "manifestSha256": "d57b6d6303fa4effaec33f7f9ae8ad12bcc2a01565c2a6034e4d113fa3b188a5",
+            "packageSha256": "35b06d11514d0534ee11bdd53be31375f47138d76b8426ed4f784b3d5a645de2"
+          },
+          "compatibility": {
+            "gameContractApi": {
+              "minInclusive": "1.0.0",
+              "maxExclusive": "2.0.0"
+            },
+            "surfaces": [
+              "tv",
+              "android"
+            ],
+            "runtimeLocales": [
+              "en",
+              "pl"
+            ],
+            "catalogLocales": [
+              "en",
+              "pl"
+            ],
+            "playerCount": {
+              "min": 1,
+              "max": 4
+            },
+            "controllerTopologies": [
+              "one-phone-per-player"
+            ],
+            "capabilities": {
+              "required": [
+                "gyroscope"
+              ],
+              "optional": [],
+              "internetAccess": "none"
+            },
+            "standbyResumeSupported": false
+          }
+        }
+      ]
+    },
+    {
       "gameId": "partybeam.reflex",
       "publisher": {
         "id": "partybeam",
@@ -218,7 +293,7 @@
           },
           "pl": {
             "title": "Reflex",
-            "summary": "Szybka gra refleksowa sĹ‚uĹĽÄ…ca do walidacji timingu i lokalnego multiplayera PartyBeam.",
+            "summary": "Szybka gra refleksowa służąca do walidacji timingu i lokalnego multiplayera PartyBeam.",
             "artworkUrl": "https://raw.githubusercontent.com/PawelWielga/PartyBeam.GameCatalog/main/artwork/v1/partybeam.reflex/cover.png"
           }
         }
@@ -290,6 +365,57 @@
             },
             "manifestSha256": "6753049bc8be46c791f4ddf7248ba320c4aa39c08cda5e729bda3b578f09b611",
             "packageSha256": "1366f5af0fed62bd926df45f3cbf9006950384222d5c58d0dfd01a7775f8f6be"
+          },
+          "compatibility": {
+            "gameContractApi": {
+              "minInclusive": "1.0.0",
+              "maxExclusive": "2.0.0"
+            },
+            "surfaces": [
+              "tv",
+              "android",
+              "browser"
+            ],
+            "runtimeLocales": [
+              "en",
+              "pl"
+            ],
+            "catalogLocales": [
+              "en",
+              "pl"
+            ],
+            "playerCount": {
+              "min": 2,
+              "max": 8
+            },
+            "controllerTopologies": [
+              "one-phone-per-player"
+            ],
+            "capabilities": {
+              "required": [],
+              "optional": [
+                "haptics"
+              ],
+              "internetAccess": "none"
+            },
+            "standbyResumeSupported": true
+          }
+        },
+        {
+          "version": "0.1.0-alpha.3",
+          "channel": "test",
+          "publicationState": "published",
+          "publishedAt": "2026-12-22T12:52:57Z",
+          "package": {
+            "assetUrl": "https://github.com/PawelWielga/PartyBeam.GameCatalog/releases/download/game-partybeam.reflex-v0.1.0-alpha.3/partybeam.reflex-0.1.0-alpha.3.partybeam",
+            "fileName": "partybeam.reflex-0.1.0-alpha.3.partybeam",
+            "sizeBytes": 2359319,
+            "integrity": {
+              "algorithm": "SHA-256",
+              "digest": "4947c2c4a9c5ebe9a7c13b9f731309b966e1cfaff73170b3815f89e3cd715a93"
+            },
+            "manifestSha256": "51a5a2ecc498c7822280041ce4a65a0ec3edb6d54be89ad061ac79cf27074899",
+            "packageSha256": "4e941a52606cde9a889241deaff77517ff86f6a6cc7b41a0cba43272851c3c6b"
           },
           "compatibility": {
             "gameContractApi": {
