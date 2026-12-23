@@ -14,6 +14,7 @@ const MANIFEST_SCHEMA_PATH = packageSchemaPath("manifest");
 const SIGNATURE_SCHEMA_PATH = packageSchemaPath("signature-envelope");
 const SIGNATURE_ALGORITHM = "ecdsa-p256-sha256-p1363";
 const INTERNET_ACCESS_CAPABILITY = "internetAccess";
+const GAMEPAD_CAPABILITY = "gamepad";
 const REQUIRED_COMPONENT_KINDS = ["tv", "androidController"];
 const OPTIONAL_SINGLE_COMPONENT_KINDS = ["browserController"];
 const SURFACE_BY_COMPONENT_KIND = new Map([
@@ -227,6 +228,16 @@ function validateManifestSemantics(manifest, errors) {
     artifactPaths.add(component.artifactPath);
     artifactPathsCaseInsensitive.add(component.artifactPath.toLowerCase());
 
+    if (component.kind === "tv" && component.controllerOrientation !== undefined) {
+      errors.push(
+        issue(
+          "manifest-orientation-on-tv",
+          `/components/${component.id}/controllerOrientation`,
+          "controllerOrientation is only allowed on controller components",
+        ),
+      );
+    }
+
     validateCaseInsensitiveUnique(
       component.runtimeLocales,
       `/components/${component.id}/runtimeLocales`,
@@ -353,6 +364,16 @@ function validateManifestSemantics(manifest, errors) {
         ),
       );
     }
+  }
+
+  if (requiredCapabilities.has(GAMEPAD_CAPABILITY)) {
+    errors.push(
+      issue(
+        "manifest-gamepad-capability-required",
+        "/capabilities/required",
+        "gamepad can only be an optional capability",
+      ),
+    );
   }
 
   const hasInternetAccess = requiredCapabilities.has(INTERNET_ACCESS_CAPABILITY)

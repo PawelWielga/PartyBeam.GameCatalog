@@ -1,10 +1,10 @@
 # GameSdk contract source
 
-GameCatalog consumes `@partybeam/game-sdk` **0.1.0-alpha.4**, package schema **v1**,
-from immutable commit `ad06755e8d9c56394466eed14080a83f1535e535`.
+GameCatalog consumes `@partybeam/game-sdk` **0.1.0-alpha.7**, package schema **v1**,
+from immutable commit `54ec7269c34c177da24c334f4097dd501527d78b`.
 `vendor/gamesdk-source.json` records the source, exact packed npm artifact hash
 and hashes of both installed schemas. The local file dependency and lockfile
-pin `vendor/partybeam-game-sdk-0.1.0-alpha.4.tgz`; validation requires neither
+pin `vendor/partybeam-game-sdk-0.1.0-alpha.7.tgz`; validation requires neither
 GitHub access nor a neighboring checkout after dependencies are installed.
 The initial `npm ci` may fetch pinned Ajv/crypto dependencies from npm. Subsequent
 installation works with `npm ci --offline` once those dependencies are cached.
@@ -19,7 +19,18 @@ checks, publisher authorization and immutable public-release policy.
 Platform remains the independent canonical full-package verifier required by
 publication; this migration does not replace its evidence or execution policy.
 
-Both SDK schemas were byte-identical to the previous Platform snapshot.
+At the original migration (alpha.4) both SDK schemas were byte-identical to the
+previous Platform snapshot. Alpha.7 changes only the manifest schema, additively:
+optional `controllerOrientation` on controller components and the optional-only
+`gamepad` capability. Projection validation applies the SDK's semantic rules for
+both. Manifests that use neither are unaffected.
+
+The catalog schema also accepts `gamepad`, but **do not list a release that declares
+it yet**. PartyBeam apps up to 0.2.1 validate the live catalog as a whole and reject
+all of it, not only that release, when it contains an unknown capability. List such
+a release only after players run an app version that knows `gamepad`
+(PartyBeam.Platform#410). `controllerOrientation` is not projected into the catalog;
+older apps reject only the package that declares it.
 Existing fixture and publication tests run alongside the SDK corpus (58 manifest,
 15 envelope, 6 descriptor vectors and three generated-game fixtures). Existing
 published catalog metadata and release assets are not rewritten.

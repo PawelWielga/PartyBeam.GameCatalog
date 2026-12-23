@@ -222,7 +222,8 @@
           "gyroscope",
           "accelerometer",
           "haptics",
-          "internetAccess"
+          "internetAccess",
+          "gamepad"
         ]
       }
     },

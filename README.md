@@ -11,7 +11,7 @@ For the exact remaining work and execution order needed for the PartyBeam ecosys
 
 `PartyBeam.GameCatalog` owns publication/distribution policy, but it does **not** own the PartyBeam game package contract.
 
-Validation consumes `@partybeam/game-sdk` `0.1.0-alpha.4`, packed from immutable source commit `ad06755e8d9c56394466eed14080a83f1535e535`. The exact npm artifact is committed in `vendor/`, installed through a local file dependency and integrity-pinned by the lockfile. There is no separately maintained Platform schema snapshot.
+Validation consumes `@partybeam/game-sdk` `0.1.0-alpha.7`, packed from immutable source commit `54ec7269c34c177da24c334f4097dd501527d78b`. The exact npm artifact is committed in `vendor/`, installed through a local file dependency and integrity-pinned by the lockfile. There is no separately maintained Platform schema snapshot.
 
 Steady-state ownership:
 
@@ -64,7 +64,7 @@ schemas/
     publisher-trust-store.schema.json
 vendor/
   gamesdk-source.json
-  partybeam-game-sdk-0.1.0-alpha.4.tgz
+  partybeam-game-sdk-0.1.0-alpha.7.tgz
 trust/
   v1/
     publisher-keys.json

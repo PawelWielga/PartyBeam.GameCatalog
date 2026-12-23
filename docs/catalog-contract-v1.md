@@ -4,7 +4,7 @@ This document defines the semantics of `schemas/v1/catalog.schema.json` and the 
 
 ## Status
 
-Catalog v1 consumes package-v1 schemas and descriptor primitives from `@partybeam/game-sdk` `0.1.0-alpha.4`. `vendor/gamesdk-source.json` records the immutable SDK commit, packed artifact SHA-256 and exact schema hashes. Validation resolves schemas from the installed SDK offline.
+Catalog v1 consumes package-v1 schemas and descriptor primitives from `@partybeam/game-sdk` `0.1.0-alpha.7`. `vendor/gamesdk-source.json` records the immutable SDK commit, packed artifact SHA-256 and exact schema hashes. Validation resolves schemas from the installed SDK offline.
 
 GameSdk owns the versioned package contract. Platform retains installed execution/security policy and canonical full-package publication evidence; Catalog owns trust/publication policy. An SDK upgrade must update the artifact/lockfile/source pin together and pass the shared corpus plus existing historical projection/publication tests.
 
