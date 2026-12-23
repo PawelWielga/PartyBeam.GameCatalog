@@ -208,6 +208,51 @@ try {
     "catalog locales are unique case-insensitively",
   );
 
+  const withGamepadAndOrientation = clone(baseManifest);
+  withGamepadAndOrientation.capabilities.optional.push("gamepad");
+  for (const component of withGamepadAndOrientation.components) {
+    if (component.kind !== "tv") component.controllerOrientation = "landscape";
+  }
+  const gamepadManifestHash = sha256(
+    Buffer.from(`${JSON.stringify(withGamepadAndOrientation, null, 2)}\n`, "utf8"),
+  );
+  const gamepadPackageHash = logicalPackageSha256(gamepadManifestHash, withGamepadAndOrientation.components);
+  const gamepadEnvelope = {
+    ...clone(baseEnvelope),
+    manifestSha256: gamepadManifestHash,
+    packageSha256: gamepadPackageHash,
+  };
+  const gamepadCatalog = clone(baseCatalog);
+  const gamepadRelease = gamepadCatalog.games[0].releases[0];
+  gamepadRelease.compatibility.capabilities.optional.push("gamepad");
+  gamepadRelease.package.manifestSha256 = gamepadManifestHash;
+  gamepadRelease.package.packageSha256 = gamepadPackageHash;
+  const gamepadErrors = validateManifest(withGamepadAndOrientation, "gamepad-and-orientation", {
+    catalog: gamepadCatalog,
+    envelope: gamepadEnvelope,
+  });
+  if (gamepadErrors.length === 0) {
+    pass("optional gamepad and controllerOrientation on controllers are accepted");
+  } else {
+    fail(`optional gamepad and controllerOrientation should be accepted: ${JSON.stringify(gamepadErrors)}`);
+  }
+
+  const orientationOnTv = clone(baseManifest);
+  orientationOnTv.components.find((component) => component.kind === "tv").controllerOrientation = "landscape";
+  expectCode(
+    validateManifest(orientationOnTv, "orientation-on-tv"),
+    "manifest-orientation-on-tv",
+    "controllerOrientation is rejected on the TV component",
+  );
+
+  const requiredGamepad = clone(baseManifest);
+  requiredGamepad.capabilities.required.push("gamepad");
+  expectCode(
+    validateManifest(requiredGamepad, "required-gamepad"),
+    "manifest-gamepad-capability-required",
+    "gamepad cannot be a required capability",
+  );
+
   const invalidSupport = clone(baseManifest);
   invalidSupport.catalog.supportUrl = "http://invalid.example/support";
   const invalidSupportText = `${JSON.stringify(invalidSupport, null, 2)}\n`;

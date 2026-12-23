@@ -1,11 +1,11 @@
 # PartyBeam package contract alignment
 
-> **Contract source (2026-10-02):** package-v1 schemas and descriptor primitives are consumed from pinned GameSdk alpha.4. Catalog/channel/provenance/trust policy remains Catalog-owned.
+> **Contract source (2026-12-23):** package-v1 schemas and descriptor primitives are consumed from pinned GameSdk alpha.7. Catalog/channel/provenance/trust policy remains Catalog-owned.
 
 
 This document records how `PartyBeam.GameCatalog` v1 projects the signed PartyBeam game package contract.
 
-The source is SDK `0.1.0-alpha.4`, commit `ad06755e8d9c56394466eed14080a83f1535e535`, recorded in `vendor/gamesdk-source.json`. Both schemas were byte-identical to the prior Platform snapshot before its deletion. Optional game-owned `catalog.artwork[]`, unsigned-official integrity and historical releases retain the same contract. See [pinning and upgrade process](game-sdk-migration.md).
+The source is SDK `0.1.0-alpha.7`, commit `54ec7269c34c177da24c334f4097dd501527d78b`, recorded in `vendor/gamesdk-source.json`. At the alpha.4 migration both schemas were byte-identical to the prior Platform snapshot before its deletion; alpha.7 adds optional `controllerOrientation` and the optional-only `gamepad` capability to the manifest. Optional game-owned `catalog.artwork[]`, unsigned-official integrity and historical releases retain the same contract. See [pinning and upgrade process](game-sdk-migration.md).
 
 ## Authority
 
