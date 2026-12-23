@@ -6,8 +6,9 @@
   "games": [
     {
       "gameId": "partybeam.grimcellar",
-      "latestVersion": "0.1.0-preview.2",
+      "latestVersion": "0.1.0-preview.3",
       "versions": [
+        "0.1.0-preview.3",
         "0.1.0-preview.2",
         "0.1.0-preview.1"
       ]
