@@ -234,10 +234,10 @@ function mergeRelease(
 ) {
   const packageBytes = fs.readFileSync(packagePath);
   const fileName = path.basename(packagePath);
-  const expectedFileName = `${manifest.gameId}-${manifest.version}.partybeam`;
+  const stem = `${manifest.gameId}-${manifest.version}`;
 
-  if (fileName !== expectedFileName) {
-    throw new Error(`Package filename must be '${expectedFileName}', got '${fileName}'.`);
+  if (fileName !== stem + ".pbg" && fileName !== stem + ".partybeam") {
+    throw new Error(`Package filename must be '${stem}.pbg' or '${stem}.partybeam', got '${fileName}'.`);
   }
 
   const { manifestSha256, packageSha256 } = validateEnvelopeAgainstManifest(
@@ -476,7 +476,7 @@ export function preparePublication({
       componentPayloadsVerified: false,
       fullPackageVerification: false,
       cryptographicVerificationNote: prepared.release.package.signature
-        ? "ECDSA P-256 P1363 signature over packageSha256 was verified against an active publisher key. Component payload bytes inside the .partybeam container are not yet independently re-verified here; full PartyBeam GamePackageVerifier verification remains required before final GitHub Release publication."
+        ? "ECDSA P-256 P1363 signature over packageSha256 was verified against an active publisher key. Component payload bytes inside the PartyBeam container are not yet independently re-verified here; full PartyBeam GamePackageVerifier verification remains required before final GitHub Release publication."
         : "First MVP unsigned-official profile: manifest SHA-256, declared component hashes, logical packageSha256 and outer Release-asset SHA-256 are bound and validated; no publisher cryptographic signature is present. Canonical full-package verification remains required before final GitHub Release publication.",
     };
 

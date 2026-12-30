@@ -99,7 +99,7 @@
       "properties": {
         "fileName": {
           "type": "string",
-          "pattern": "\\.partybeam$"
+          "pattern": "\\.(?:pbg|partybeam)$"
         },
         "sizeBytes": {
           "type": "integer",

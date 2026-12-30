@@ -1,5 +1,7 @@
 # PartyBeam.GameCatalog
 
+New game packages use `.pbg` (PartyBeam Game). Legacy `.partybeam` packages use the same v1 container and remain supported. Keep published filenames, URLs and hashes unchanged.
+
 Public, GitHub-only catalog and distribution boundary for official PartyBeam games.
 
 This repository contains machine-readable catalog metadata and public compiled PartyBeam game release assets. Game source code remains in per-game repositories and does not need to be public.
@@ -29,7 +31,7 @@ This repository owns:
 - exact release/distribution metadata;
 - stable vs test/prerelease classification and deterministic channel indexes;
 - public package asset locations;
-- transport integrity metadata for downloadable `.partybeam` assets;
+- transport integrity metadata for downloadable `.pbg` assets;
 - manifest/package hash and integrity-envelope projection, plus optional publisher-signature metadata;
 - the public publisher signing-key trust store used by publication validation;
 - publication and delisting state.
@@ -117,7 +119,7 @@ Published package URLs use public GitHub Release assets in this repository. The 
 
 ```text
 release tag: game-<gameId>-v<semver>
-asset name:  <gameId>-<semver>.partybeam
+asset name:  <gameId>-<semver>.pbg
 ```
 
 The catalog stores the exact resolved asset URL and transport SHA-256. URL naming is not a substitute for integrity verification.
@@ -168,14 +170,14 @@ Validate a candidate against an older catalog to enforce immutable exact-release
 npm run validate -- --baseline path/to/previous-catalog.json
 ```
 
-Verify actual `.partybeam` asset bytes against a catalog release:
+Verify actual `.pbg` asset bytes against a catalog release:
 
 ```bash
 npm run verify-package -- \
   --catalog path/to/catalog.json \
   --game partybeam.example \
   --version 1.2.3 \
-  --package path/to/partybeam.example-1.2.3.partybeam
+  --package path/to/partybeam.example-1.2.3.pbg
 ```
 
 Audit every canonical public Release asset through an anonymous download, including delisted historical releases:
@@ -255,7 +257,7 @@ npm run prepare-publication -- \
   --catalog catalog/v1/catalog.json \
   --manifest /path/to/manifest.json \
   --signature /path/to/signature.json \
-  --package /path/to/<gameId>-<version>.partybeam \
+  --package /path/to/<gameId>-<version>.pbg \
   --trust-store trust/v1/publisher-keys.json \
   --published-at 2026-09-14T08:00:00Z \
   --output /tmp/catalog.candidate.json \

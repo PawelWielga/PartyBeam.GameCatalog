@@ -340,7 +340,7 @@
         "fileName": {
           "type": "string",
           "minLength": 1,
-          "pattern": "\\.partybeam$"
+          "pattern": "\\.(?:pbg|partybeam)$"
         },
         "sizeBytes": {
           "type": "integer",

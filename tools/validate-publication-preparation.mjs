@@ -208,11 +208,13 @@ try {
 
   const artworkOutputPath = path.join(tempDir, "artwork-catalog.candidate.json");
   const artworkProvenancePath = path.join(tempDir, "artwork-publication.provenance.json");
+  const newPath = path.join(tempDir, "partybeam.reflex-1.2.0-beta.1.pbg");
+  fs.copyFileSync(PACKAGE_PATH, newPath);
   const artworkPrepared = preparePublication({
     catalogPath: CATALOG_PATH,
     manifestPath: artworkManifestPath,
     signaturePath: artworkEnvelopePath,
-    packagePath: PACKAGE_PATH,
+    packagePath: newPath,
     publishedAt: PUBLISHED_AT,
     outputPath: artworkOutputPath,
     provenancePath: artworkProvenancePath,

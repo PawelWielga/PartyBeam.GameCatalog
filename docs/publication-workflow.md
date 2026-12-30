@@ -52,10 +52,10 @@ Signing private keys are separate from GitHub publication credentials and must n
 
 The private game repository produces:
 
-- `<gameId>-<version>.partybeam`;
+- `<gameId>-<version>.pbg` for new releases (legacy `.partybeam` filenames remain accepted);
 - exact `manifest.json`;
 - detached `signature.json` generated according to PartyBeam package manifest v1;
-- when a canonical cover is declared, the same game-owned PNG at its manifest `catalog.artwork[].artifactPath` (normally `catalog/cover.png`) in the publication build root and inside the `.partybeam` package.
+- when a canonical cover is declared, the same game-owned PNG at its manifest `catalog.artwork[].artifactPath` (normally `catalog/cover.png`) in the publication build root and inside the `.pbg` package.
 
 Every component in the package belongs to the same exact SemVer release. The game repository/build output is the source of truth for artwork; GameCatalog must not require a separately hand-maintained cover.
 
@@ -94,7 +94,7 @@ After phase 4 creates prepared provenance, run the canonical verifier from a cle
 ```bash
 npm run verify-full-package -- \
   --provenance /tmp/publication.provenance.json \
-  --package /path/to/<gameId>-<version>.partybeam \
+  --package /path/to/<gameId>-<version>.pbg \
   --trust-store trust/v1/publisher-keys.json \
   --verifier-project /path/to/PartyBeam.Platform/eng/PartyBeam.PackageVerifier/PartyBeam.PackageVerifier.csproj \
   --game-contract-version 1.0.0 \
@@ -115,7 +115,7 @@ npm run prepare-publication -- \
   --catalog catalog/v1/catalog.json \
   --manifest /path/to/manifest.json \
   --signature /path/to/signature.json \
-  --package /path/to/<gameId>-<version>.partybeam \
+  --package /path/to/<gameId>-<version>.pbg \
   --trust-store trust/v1/publisher-keys.json \
   --published-at 2026-09-14T08:00:00Z \
   --output /tmp/catalog.candidate.json \
@@ -158,7 +158,7 @@ npm run authorize-publication -- \
   --baseline catalog/v1/catalog.json \
   --provenance /tmp/publication.verified.provenance.json \
   --channels-dir /tmp/catalog-v1-candidate \
-  --package /path/to/<gameId>-<version>.partybeam \
+  --package /path/to/<gameId>-<version>.pbg \
   --artwork-dir /tmp/catalog-artwork-candidate \
   --trust-store trust/v1/publisher-keys.json
 ```
@@ -200,7 +200,7 @@ The generated provenance includes:
 
 A freshly prepared signed candidate records `cryptographicSignatureVerified: true`; an unsigned First MVP candidate records `false`. Both initially record `componentPayloadsVerified: false` and `fullPackageVerification: false`.
 
-This is intentionally precise: hash/envelope preparation is not authorization to publish, and an unsigned release must never be described as cryptographically publisher-authenticated. The actual component payloads inside the `.partybeam` container still need to be independently read and checked by the canonical PartyBeam verifier. Therefore prepared provenance is still **not authorization to publish**. `verify-full-package` produces a separate finalized provenance file after canonical verification succeeds.
+This is intentionally precise: hash/envelope preparation is not authorization to publish, and an unsigned release must never be described as cryptographically publisher-authenticated. The actual component payloads inside the `.pbg` container still need to be independently read and checked by the canonical PartyBeam verifier. Therefore prepared provenance is still **not authorization to publish**. `verify-full-package` produces a separate finalized provenance file after canonical verification succeeds.
 
 The provenance file is audit evidence, not a cryptographic authorization token by itself. Trusted publication tooling must run the final authorization precheck against the actual candidate files and package bytes immediately before mutation.
 
@@ -214,7 +214,7 @@ npm run publish-github-release -- \
   --baseline catalog/v1/catalog.json \
   --provenance /tmp/publication.verified.provenance.json \
   --channels-dir /tmp/catalog-v1-candidate \
-  --package /path/to/<gameId>-<version>.partybeam \
+  --package /path/to/<gameId>-<version>.pbg \
   --artwork-dir /tmp/catalog-artwork-candidate \
   --trust-store trust/v1/publisher-keys.json
 ```
@@ -228,7 +228,7 @@ The command then:
 1. reruns the complete local authorization gate;
 2. rechecks that the Release and tag do not exist;
 3. creates `game-<gameId>-v<version>` from the repository's `main` branch;
-4. uploads exactly one `<gameId>-<version>.partybeam` asset without a clobber path;
+4. uploads exactly one `<gameId>-<version>.pbg` asset without a clobber path;
 5. validates tag, stable/prerelease state, filename, asset count and size through the GitHub API;
 6. downloads the public asset without authorization headers and verifies its SHA-256 and size.
 
