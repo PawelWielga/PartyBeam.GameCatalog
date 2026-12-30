@@ -15,8 +15,9 @@
     },
     {
       "gameId": "partybeam.racinglab",
-      "latestVersion": "0.1.0-preview.3",
+      "latestVersion": "0.1.0-preview.4",
       "versions": [
+        "0.1.0-preview.4",
         "0.1.0-preview.3"
       ]
     },

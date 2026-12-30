@@ -261,12 +261,12 @@
         "locales": {
           "en": {
             "title": "Racing Lab",
-            "summary": "Race with tilt steering and measure PartyBeam responsiveness.",
+            "summary": "Tabletop RC racing for 1-4 players: laps, elimination rounds and pickups.",
             "artworkUrl": "https://raw.githubusercontent.com/PawelWielga/PartyBeam.GameCatalog/main/artwork/v1/partybeam.racinglab/cover.png"
           },
           "pl": {
             "title": "Racing Lab",
-            "summary": "Ścigaj się sterując przechyleniem telefonu i mierz responsywność PartyBeam.",
+            "summary": "Wyścigi aut RC po stole dla 1-4 graczy: okrążenia, eliminacje i pickupy.",
             "artworkUrl": "https://raw.githubusercontent.com/PawelWielga/PartyBeam.GameCatalog/main/artwork/v1/partybeam.racinglab/cover.png"
           }
         }
@@ -317,6 +317,56 @@
                 "gyroscope"
               ],
               "optional": [],
+              "internetAccess": "none"
+            },
+            "standbyResumeSupported": false
+          }
+        },
+        {
+          "version": "0.1.0-preview.4",
+          "channel": "test",
+          "publicationState": "published",
+          "publishedAt": "2026-12-30T09:44:38Z",
+          "package": {
+            "assetUrl": "https://github.com/PawelWielga/PartyBeam.GameCatalog/releases/download/game-partybeam.racinglab-v0.1.0-preview.4/partybeam.racinglab-0.1.0-preview.4.pbg",
+            "fileName": "partybeam.racinglab-0.1.0-preview.4.pbg",
+            "sizeBytes": 9607846,
+            "integrity": {
+              "algorithm": "SHA-256",
+              "digest": "0d8703c0e562a1142ad8aa46554f459d352265f174275044d061568e91567227"
+            },
+            "manifestSha256": "4af834f4a03ec33eba48917d8075b3d9314f92c5097540205817dd06ed009908",
+            "packageSha256": "a6691786e2c062c43bfd503737e7bbf5ebade2320a37abed292ea46a753a58fa"
+          },
+          "compatibility": {
+            "gameContractApi": {
+              "minInclusive": "1.0.0",
+              "maxExclusive": "2.0.0"
+            },
+            "surfaces": [
+              "tv",
+              "android"
+            ],
+            "runtimeLocales": [
+              "en",
+              "pl"
+            ],
+            "catalogLocales": [
+              "en",
+              "pl"
+            ],
+            "playerCount": {
+              "min": 1,
+              "max": 4
+            },
+            "controllerTopologies": [
+              "one-phone-per-player"
+            ],
+            "capabilities": {
+              "required": [],
+              "optional": [
+                "gamepad"
+              ],
               "internetAccess": "none"
             },
             "standbyResumeSupported": false
